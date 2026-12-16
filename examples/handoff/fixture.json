@@ -1,0 +1,21 @@
+{
+  "id": "print-room",
+  "input": {
+    "text": "Mira Example (mira@example.invalid) checked press-07. The proof is ready. Review the blue margin at 14:00. File /team/Mira Example/proof.pdf. Reference token=DEMO_ONLY_381."
+  },
+  "masked": {
+    "text": "[PERSON_1] ([EMAIL_1]) checked [HOST_1]. The proof is ready. Review the blue margin at 14:00. File /team/[PERSON_1]/proof.pdf. Reference token=[SECRET_1]."
+  },
+  "extract": {
+    "status": "The proof is ready.",
+    "next_action": "Review the blue margin at 14:00."
+  },
+  "compose": {
+    "summary": "The proof is ready for review.",
+    "actions": ["Review the blue margin at 14:00."]
+  },
+  "edit": {
+    "summary": "Print proof ready for review.",
+    "actions": ["Review the blue margin at 14:00.", "Record the review decision."]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:deforge:decision:0.1",
+  "title": "Decision on a pending review, draft 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["review_id", "revision", "sha256", "decision"],
+  "properties": {
+    "review_id": {"type": "string", "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"},
+    "revision": {"type": "integer", "minimum": 1},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "decision": {"enum": ["approve", "reject"]}
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "initial": {
+    "review_id": "30509ff5-c027-49c6-b2be-7127ed64f889",
+    "revision": 1,
+    "sha256": "a08df6cbc234b1827cd27eff221a3a53fa47b06228a5845cee48e3e65cbd7faf",
+    "decision": "approve"
+  },
+  "edited": {
+    "review_id": "448ff7d3-e7e7-48eb-9bd5-a1d5b28992cd",
+    "revision": 2,
+    "sha256": "c984984ab51130971d450af51cf2b1f9edc1ead883cb9e74499c6ef406f21b33",
+    "decision": "approve"
+  }
+}

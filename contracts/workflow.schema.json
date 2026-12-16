@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:deforge:workflow:0.1",
+  "title": "Bundled linear workflow, draft 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec_version", "id", "version", "input_type", "limits", "steps"],
+  "properties": {
+    "spec_version": {"const": "0.1"},
+    "id": {"$ref": "#/$defs/id"},
+    "version": {"type": "string", "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$"},
+    "input_type": {"$ref": "#/$defs/artifact_type"},
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_calls", "max_tokens", "max_cost_microusd"],
+      "properties": {
+        "max_calls": {"type": "integer", "minimum": 1, "maximum": 32},
+        "max_tokens": {"type": "integer", "minimum": 1, "maximum": 100000},
+        "max_cost_microusd": {"type": "integer", "minimum": 0, "maximum": 1000000}
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 16,
+      "items": {"$ref": "#/$defs/step"}
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{0,47}$"},
+    "artifact_type": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{0,47}[.][a-z][a-z0-9_-]{0,47}@([1-9][0-9]{0,3})$"},
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "source", "input_type", "output_type"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["agent", "gate", "approval"]},
+        "source": {"$ref": "#/$defs/id"},
+        "input_type": {"$ref": "#/$defs/artifact_type"},
+        "output_type": {"$ref": "#/$defs/artifact_type"},
+        "role": {"$ref": "#/$defs/id"},
+        "max_repairs": {"type": "integer", "minimum": 0, "maximum": 2},
+        "check": {"$ref": "#/$defs/id"}
+      },
+      "oneOf": [
+        {
+          "properties": {"kind": {"const": "agent"}, "check": false},
+          "required": ["role", "max_repairs"]
+        },
+        {
+          "properties": {"kind": {"const": "gate"}, "role": false, "max_repairs": false},
+          "required": ["check"]
+        },
+        {
+          "properties": {"kind": {"const": "approval"}, "role": false, "max_repairs": false, "check": false}
+        }
+      ]
+    }
+  }
+}

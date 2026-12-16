@@ -1,0 +1,34 @@
+spec_version: "0.1"
+id: handoff
+version: "0.1.0"
+input_type: handoff.note@1
+limits:
+  max_calls: 6
+  max_tokens: 3000
+  max_cost_microusd: 6000
+steps:
+  - id: extract
+    kind: agent
+    source: input
+    input_type: handoff.note@1
+    output_type: handoff.facts@1
+    role: reader
+    max_repairs: 2
+  - id: compose
+    kind: agent
+    source: extract
+    input_type: handoff.facts@1
+    output_type: handoff.brief@1
+    role: writer
+    max_repairs: 2
+  - id: validate
+    kind: gate
+    source: compose
+    input_type: handoff.brief@1
+    output_type: handoff.brief@1
+    check: reviewable
+  - id: review
+    kind: approval
+    source: validate
+    input_type: handoff.brief@1
+    output_type: handoff.brief@1
