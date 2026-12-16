@@ -1,5 +1,7 @@
 # Run the offline workspace
 
+> Historical Phase 0A material. The scope and results below apply to the earlier lab. See the [current platform guide](platform.md) for the expanded build and its limits.
+
 Use a private checkout on your own machine. Phase 0A accepts only the bundled synthetic note. Its scripted provider and displayed costs are simulated. No API keys or SIEM accounts are needed.
 
 ## Prerequisites

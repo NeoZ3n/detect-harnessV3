@@ -1,5 +1,7 @@
 # Acceptance cases
 
+> Historical Phase 0A material. The scope and results below apply to the earlier lab. See the [current platform guide](platform.md) for the expanded build and its limits.
+
 These are the Phase 0A acceptance criteria. See the [verification report](verification.md) for the actual scope of testing. All examples are synthetic.
 
 ## Test inputs

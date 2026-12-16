@@ -1,0 +1,31 @@
+id: editorial-handoff
+version: "1.0.0"
+kind: agent
+description: Turn production notes into an editorial handoff. Separate confirmed work, publication blockers and next actions.
+tab:
+  title: Editorial handoff
+  group: Editorial
+accepts:
+  - text
+  - document
+produces:
+  - document
+requires:
+  tools: []
+permissions:
+  network: "none"
+  model: masked-only
+layout:
+  - block: evidence-input
+    bind: input
+    label: Production notes
+    required: true
+  - block: form
+    bind: focus
+    label: Next-shift focus
+  - block: source-list
+  - block: run-progress
+  - block: document-view
+    bind: output
+    label: Handoff for the incoming editor
+  - block: export-bar

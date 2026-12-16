@@ -1,5 +1,7 @@
 # Phase 0A verification
 
+> Historical Phase 0A material. The scope and results below apply to the earlier lab. See the [current platform guide](platform.md) for the expanded build and its limits.
+
 **Linux result** — 109 Python tests, five React tests, a TypeScript production build and a Chromium walkthrough passed. The browser used the actual local API, worker and PostgreSQL. The provider returned scripted responses. No paid calls were made.
 
 | Item | Tested configuration |

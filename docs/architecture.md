@@ -1,5 +1,7 @@
 # Phase −1 · Architecture decisions
 
+> Historical Phase 0A material. The scope and results below apply to the earlier lab. See the [current platform guide](platform.md) for the expanded build and its limits.
+
 **Status** — Phase 0A implements the offline subset described here. See the [setup guide](setup.md) for a local walkthrough and the [original plan](original-plan.md) for the wider roadmap. Provider integration, imported modules and the detection pack remain future work.
 
 ## First proof

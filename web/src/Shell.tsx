@@ -43,7 +43,7 @@ export function Login({ onOpen, notice }: { onOpen: (csrf: string) => void; noti
       <div className="art">
         <Brand />
         <img className="plates" src={plates} alt=""/>
-        <div className="offline"><span className="dot" />Offline workspace</div>
+        <div className="offline"><span className="dot" />Local workspace</div>
       </div>
       <form className="login" onSubmit={submit} autoComplete="off">
         <div className="login-icon"><KeyRound size={23}/></div>

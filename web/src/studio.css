@@ -1,0 +1,26 @@
+.st-layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(270px,1fr);gap:20px;align-items:start}
+.st-layout .df-row h2{margin-right:auto}
+.st-control{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.st-control .df-input{flex:1;min-width:120px}
+.st-welcome{border-radius:12px;padding:21px;background:#f2f6ff;color:#263b63}
+.st-welcome h3{margin:0;font-size:16px;letter-spacing:-.025em}
+.st-welcome p,.st-hit p{font-size:13px;line-height:1.65;margin:10px 0 15px;overflow-wrap:anywhere}
+.st-response,.st-turn p{overflow-wrap:anywhere;white-space:pre-wrap;font-size:14px;line-height:1.65}
+.st-turn p{background:#eef4ff;margin:0 0 17px max(20px,6%);padding:15px;border-radius:13px 13px 2px 13px}
+.st-turn{padding:10px 0}
+.st-hit{border-top:1px solid #e5e9ed;padding-top:14px;overflow-wrap:anywhere}
+.st-hit p{max-height:136px;overflow:auto;color:#55647b}
+.st-choice{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #e1e6ed;background:#fff;padding:12px;border-radius:9px;text-align:left;font-size:13px;color:#1b304e;overflow-wrap:anywhere;cursor:pointer}
+.st-choice:hover{background:#f5f8ff;border-color:#b6cffb}
+.st-choice small{display:block;font-size:11px;color:#67758c;margin-top:4px}
+.st-choice svg{flex-shrink:0}
+.st-stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.st-stat strong{display:block;font-size:22px;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin-top:9px;overflow-wrap:anywhere}
+.st-details{border:1px solid #dfe6ee;border-radius:9px;overflow-wrap:anywhere}
+.st-details summary{padding:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:12px;flex-wrap:wrap}
+.st-details summary:hover{background:#f7f9fc}
+.st-details>.df-stack{padding:4px 15px 15px}
+.st-details code,.st-event{font-size:12px;color:#52637e}
+.st-event{display:flex;align-items:center;gap:8px}
+@media(max-width:1000px){.st-layout{grid-template-columns:1fr}.st-stat{grid-template-columns:1fr 1fr}}
+@media(max-width:530px){.st-stat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}.st-stat strong{font-size:16px}}

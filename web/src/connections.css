@@ -1,0 +1,48 @@
+.cn-root .cn-layout {
+  display: grid;
+  grid-template-columns: minmax(198px, 25%) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+.cn-root .cn-list, .cn-root .cn-detail, .cn-root .df-panel { min-width: 0 }
+.cn-root .cn-list { gap: 8px; padding: 14px }
+.cn-root .cn-choice {
+  display: grid;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  gap: 4px;
+  padding: 11px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.cn-root .cn-choice:hover { background: #f3f6f9 }
+.cn-root .cn-choice[aria-pressed="true"] { border-color: #c3d5fc; color: #194fc1; background: #eff5ff }
+.cn-root .cn-wrap, .cn-root .df-row, .cn-root .df-btn, .cn-root li { overflow-wrap: anywhere; white-space: normal }
+.cn-root .df-code { white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto; max-height: 360px }
+.cn-root .cn-check { display: flex; align-items: center; gap: 9px }
+.cn-root .cn-check input[type="checkbox"] {
+  appearance: auto;
+  padding: 0;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: #295ee9;
+}
+.cn-root label > .df-input { margin-top: 6px }
+.cn-root textarea.df-input { min-height: 104px; font-family: var(--mono); resize: vertical }
+.cn-root ul { padding: 0; margin: 0; list-style: none }
+.cn-root li {
+  padding-block: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.cn-root li + li { border-top: 1px solid #e1e7ee }
+.cn-root li small { display: block; margin-top: 3px }
+@media (max-width: 1080px) {
+  .cn-root .cn-layout { grid-template-columns: minmax(0, 1fr) }
+  .cn-root .cn-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(180px,100%),1fr)) }
+}

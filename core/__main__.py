@@ -1,4 +1,4 @@
-"""Run the single-process, loopback-only development workspace."""
+"""Run a local workspace, with optional operator-approved gateway requests."""
 
 import argparse
 import socket
@@ -8,6 +8,10 @@ import sys
 def offline_guard(event: str, args: tuple) -> None:
     """Guard trusted Python socket calls. Native libpq uses a separately pinned hostaddr."""
     if not event.startswith("socket."):
+        return
+    gateway = sys.modules.get("core.connections")
+    permits = getattr(gateway, "permits_socket", None)
+    if permits is not None and permits(event, args):
         return
     if event in {"socket.connect", "socket.bind", "socket.sendto", "socket.sendmsg"}:
         address = args[1]
@@ -26,13 +30,24 @@ def main() -> None:
     parser.add_argument(
         "--port", type=int, default=3000, help="HTTP port on 127.0.0.1 (default 3000)"
     )
-    port = parser.parse_args().port
+    parser.add_argument(
+        "--allow-connections",
+        action="store_true",
+        help="Allow approved model, MCP, public feed and local emulator requests",
+    )
+    options = parser.parse_args()
+    port = options.port
     if not 1 <= port <= 65535:
         parser.error("Port must be in the range 1 to 65535.")
     sys.addaudithook(offline_guard)
     import uvicorn
 
     from .api import create_app
+
+    if options.allow_connections:
+        from .connections import enable_connections
+
+        enable_connections()
 
     # Acquire the address before showing a sign-in code in the terminal.
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:

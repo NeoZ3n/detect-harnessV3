@@ -1,5 +1,7 @@
 # Security and privacy policy
 
+> Historical Phase 0A material. The scope and results below apply to the earlier lab. See the [current platform guide](platform.md) for the expanded build and its limits.
+
 Phase 0A assumes one operator on a trusted workstation. Windows is the target platform and Linux is the development environment. The operating system, local account, application core, gateway and bundled code form the trusted base. A compromised host or administrator can read process memory. The design addresses hostile content, excessive permissions, accidental disclosure and unauthorized requests from other websites. It assumes the operator controls the machine and its backups.
 
 ## Phase boundaries

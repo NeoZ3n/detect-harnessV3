@@ -1,0 +1,46 @@
+.mod-root { min-width:0; overflow-wrap:anywhere }
+.mod-root .df-grid, .mod-cards { align-items:start }
+.mod-root .df-stack, .mod-root .df-panel { min-width:0 }
+.mod-root .mod-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); gap:16px; align-items:stretch }
+.mod-card { display:flex; flex-direction:column; gap:13px }
+.mod-card .mod-actions { margin-top:auto; padding-top:6px }
+.mod-between, .mod-collection, .mod-filters, .mod-toggle, .mod-actions, .mod-steps, .mod-steps li, .mod-upload, .mod-note, .mod-root .mod-check { display:flex; align-items:center; gap:10px }
+.mod-between, .mod-collection, .mod-filters { justify-content:space-between; flex-wrap:wrap }
+.mod-collection p { margin-top:6px }
+.mod-filters input { flex:1 1 180px }
+.mod-root .mod-filters select { width:175px; max-width:100% }
+.mod-root .mod-toggle { padding:3px; gap:8px; font-size:12px; font-weight:550; color:var(--muted) }
+.mod-toggle span { display:flex; border-radius:20px; width:34px; background:#acb5bf; padding:3px }
+.mod-toggle span::before { content:""; height:14px; width:14px; border-radius:50%; background:white; box-shadow:0 1px 3px #0002 }
+.mod-toggle[aria-checked=true] span { justify-content:flex-end; background:#128467 }
+.mod-actions, .mod-steps { flex-wrap:wrap }
+.mod-steps { margin:0; padding:0; list-style:none; gap:5px }
+.mod-steps li { font-size:12px; color:#425674; gap:5px }
+.mod-steps span { padding:5px 9px; background:#edf3fa; border-radius:6px; font-weight:550 }
+.mod-upload { display:flex!important; position:relative; border:1px dashed #afbfdb; color:#274f94; background:#f7faff; border-radius:9px; justify-content:center; padding:18px 12px; cursor:pointer }
+.mod-upload input[type=file] { position:absolute; inset:0; cursor:pointer; width:100%; height:100%; opacity:0 }
+.mod-upload:focus-within { outline:2px solid var(--blue) }
+.mod-note { align-items:flex-start; background:#ecf7f3; border-radius:9px; color:#196044; padding:13px; font-size:13px }
+.mod-root summary { cursor:pointer; font-weight:590; font-size:13px }
+.mod-root details[open]>summary { margin-bottom:11px }
+.mod-root details p { margin-top:8px; color:var(--muted); font-size:13px }
+.mod-root details { min-width:0; border-top:1px solid var(--line); padding-top:12px }
+.mod-root fieldset { min-width:0; padding:12px; border-radius:8px; border:1px solid var(--line); margin:0 }
+.mod-root fieldset legend { font-size:13px; font-weight:550 }
+.mod-root fieldset .mod-check + .mod-check { margin-top:8px }
+.mod-root .mod-check { margin:0; color:#3b4a5d; font-weight:500; cursor:pointer; align-items:flex-start }
+.mod-root .mod-check input[type=checkbox] { flex:none; appearance:auto; width:16px; height:16px; margin:2px 0 0; padding:0; accent-color:var(--blue) }
+.mod-root .mod-mono, .mod-root .mod-pre { font:12px/1.65 var(--mono) }
+.mod-root .mod-pre, .mod-root .mod-document { margin:0; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; max-height:400px }
+.mod-root .mod-document { font:inherit; padding:14px; background:#f7f8fb; border-radius:9px; border:1px solid var(--line) }
+.mod-root .mod-table { overflow:auto; max-height:440px; word-break:normal }
+.mod-root .mod-table td { min-width:45px; text-align:left; overflow-wrap:anywhere }
+.mod-root .mod-history { font-size:12px; padding-top:10px; border-top:1px solid var(--line) }
+.mod-root .mod-history small { display:block; margin-bottom:7px }
+.mod-root .df-input { margin-top:5px }
+.mod-root textarea.df-input { min-height:80px; resize:vertical; max-height:65vh }
+.mod-root .df-grid:not(.mod-cards)>.df-panel { align-content:start }
+@media(max-width:800px){
+  .mod-root .df-grid { grid-template-columns:minmax(0,1fr) }
+  .mod-root .mod-upload { padding:14px 9px }
+}

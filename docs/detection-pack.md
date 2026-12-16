@@ -1,5 +1,7 @@
 # Detection engineering pack
 
+> Historical Phase 0A material. The scope and results below apply to the earlier lab. See the [current platform guide](platform.md) for the expanded build and its limits.
+
 ## Scope and status
 
 The [original plan](original-plan.md) puts detection methods, artifact schemas, field mappings, tests and exporters in the pack. The core handles typed artifacts, permissions, approvals and execution. Sigma is the preferred source for portable rules. Microsoft Sentinel and Microsoft Defender are the first targets.

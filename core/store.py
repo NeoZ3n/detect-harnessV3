@@ -56,7 +56,10 @@ class Store:
             if row["v"] in (None, 1):
                 db.execute(Path(__file__).with_name("settlements.sql").read_text(encoding="utf-8"))
                 db.execute("INSERT INTO schema_version VALUES (2)")
-            elif row["v"] != 2:
+            if row["v"] in (None, 1, 2):
+                db.execute(Path(__file__).with_name("workspace.sql").read_text(encoding="utf-8"))
+                db.execute("INSERT INTO schema_version VALUES (3)")
+            elif row["v"] != 3:
                 raise RuntimeError("Unsupported schema version")
 
     def save(self, db, rid, step, rev, value, now):

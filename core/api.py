@@ -1,4 +1,4 @@
-"""Single-operator HTTP boundary for the offline workspace."""
+"""Single-operator HTTP boundary for the local workspace."""
 
 import asyncio
 import logging
@@ -32,7 +32,7 @@ SECURITY_HEADERS = {
     "X-Frame-Options": "DENY",
     "Cross-Origin-Resource-Policy": "same-origin",
     "Content-Security-Policy": (
-        "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; "
+        "default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; "
         "font-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; "
         "form-action 'self'"
     ),
@@ -42,6 +42,11 @@ LOGGER = logging.getLogger("uvicorn.error")
 
 class Payload(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
+
+
+class WorkspaceCommand(Payload):
+    operation: str = Field(pattern=r"^[a-z][a-z0-9_]{1,30}\.[a-z][a-z0-9_.-]{0,70}$")
+    data: dict = Field(default_factory=dict)
 
 
 class Login(Payload):
@@ -146,11 +151,11 @@ def check_request(request: Request, hosts: set[str], session: LocalSession) -> N
             raise Problem(415, "A JSON object is required.")
         length = headers.get("content-length", "")
         if (
-            not re.fullmatch(r"[0-9]{1,5}", length)
-            or int(length) > 8192
+            not re.fullmatch(r"[0-9]{1,8}", length)
+            or int(length) > (8 * 1024**2 if path == "/api/workspace" else 8192)
             or "transfer-encoding" in headers
         ):
-            raise Problem(413, "Send a fixed-length body of at most 8192 bytes.")
+            raise Problem(413, "Use a fixed-length request within the size limit.")
     elif headers.get("content-length", "0") != "0" or "transfer-encoding" in headers:
         raise Problem(422, "This request must have an empty body.")
 
@@ -253,6 +258,21 @@ def create_app(
         session.rotate()
         response.delete_cookie(COOKIE, path="/api", httponly=True, samesite="strict")
 
+    @app.get("/api/workspace")
+    def workspace_view(request: Request):
+        from workbench import context, public_record
+
+        ctx = context(app.state.runtime, request.cookies[COOKIE])
+        return {"items": [public_record(item) for item in ctx.list()]}
+
+    @app.post("/api/workspace")
+    def workspace_action(request: Request, body: WorkspaceCommand):
+        from workbench import context, public_record, command as execute
+
+        ctx = context(app.state.runtime, request.cookies[COOKIE])
+        result = execute(ctx, body.operation, body.data, request.headers["idempotency-key"])
+        return public_record(result)
+
     @app.get("/api/runs")
     def list_runs():
         return app.state.runtime.list_runs()
@@ -287,6 +307,10 @@ def create_app(
 
     @app.post("/api/runs", status_code=202)
     def start(request: Request, body: Start):
+        from workbench import context, public_record
+
+        if not context(app.state.runtime, request.cookies[COOKIE]).enabled("demo"):
+            raise Problem(403, "Enable Run lab before starting a demonstration.")
         return command(request, "start", None, body)
 
     @app.post("/api/runs/{run_id}/edits")

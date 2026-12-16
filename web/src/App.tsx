@@ -4,6 +4,7 @@ import {
   HttpError, mutate, request, scenarios, statusLabel, type Detail, type Directory, type Mutate,
 } from './api'
 import { Login, Modal, Sidebar, formatDate, shortId } from './Shell'
+import Workspace from './Workspace'
 import { ActivityPanel, Controls, Progress, Review, Setup, Source } from './Run'
 
 const connectionError = 'Could not reach the local server. Check that deforge is running.'
@@ -13,7 +14,17 @@ function Loading() {
   return <div className="loading" role="status"><LoaderCircle className="spinner" size={21}/> Loading workspace…</div>
 }
 
+function isDemo() {
+  return location.hash === '#demo' || !!selectedId()
+}
+
 export function App() {
+  const [demo, setDemo] = useState(isDemo)
+  useEffect(() => {
+    const route = () => setDemo(isDemo())
+    window.addEventListener('hashchange', route)
+    return () => window.removeEventListener('hashchange', route)
+  }, [])
   const [csrf, setCsrf] = useState<string>()
   const [notice, setNotice] = useState('')
   useEffect(() => {
@@ -27,10 +38,11 @@ export function App() {
     setCsrf('')
   }, [])
   if (csrf === undefined) return <Loading/>
-  return csrf ? <Workspace csrf={csrf} lock={lock}/> : <Login onOpen={setCsrf} notice={notice}/>
+  if (!csrf) return <Login onOpen={setCsrf} notice={notice}/>
+  return demo ? <Demo csrf={csrf} lock={lock}/> : <Workspace csrf={csrf} lock={lock}/>
 }
 
-function Workspace({ csrf, lock }: { csrf: string; lock: (message: string) => void }) {
+function Demo({ csrf, lock }: { csrf: string; lock: (message: string) => void }) {
   const [id, setId] = useState(selectedId)
   const [directory, setDirectory] = useState<Directory>()
   const [detail, setDetail] = useState<Detail>()
@@ -93,7 +105,7 @@ function Workspace({ csrf, lock }: { csrf: string; lock: (message: string) => vo
     setDrawer(false)
     setError('')
     if (next !== id) {
-      history.pushState(null, '', next ? '#run/' + next : location.pathname)
+      history.pushState(null, '', next ? '#run/' + next : '#demo')
       setDetail(undefined)
       setId(next)
     }
@@ -134,8 +146,8 @@ function Workspace({ csrf, lock }: { csrf: string; lock: (message: string) => vo
       <header>
         <button className="icon mobile" aria-label="Open navigation" onClick={() => setDrawer(true)}><Menu size={21}/></button>
         <Layers className="desktop" size={17}/>
-        <span className="desktop">Workspace</span><ChevronRight className="desktop" size={14}/>
-        <strong>{id ? 'Run details' : 'New run'}</strong>
+        <a href="#home" className="df-return">Workspace</a><ChevronRight className="desktop" size={14}/>
+        <strong>{id ? 'Lab run' : 'Workflow lab'}</strong>
         <div className="local"><span className="dot"/> Local only</div>
         {id && <button className="icon mobile" onClick={() => navigate('')} aria-label="New run"><Plus size={21}/></button>}
       </header>

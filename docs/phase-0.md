@@ -1,5 +1,7 @@
 # Phase 0 delivery plan
 
+> Historical Phase 0A material. The scope and results below apply to the earlier lab. See the [current platform guide](platform.md) for the expanded build and its limits.
+
 **Phase 0A approved and implemented offline.** The first milestone proves the workflow on a local machine with synthetic inputs. It needs no provider account, API key, SIEM connection or real event data. The second milestone covers live adapters and the remaining Phase 0 requirements from the [original plan](original-plan.md).
 
 ## What the user sees
