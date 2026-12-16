@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 370" fill="none">
+  <defs>
+    <linearGradient id="edge">
+      <stop stop-color="#4480ff"/><stop offset=".5" stop-color="#2662d8"/><stop offset=".5" stop-color="#163b85"/><stop offset="1" stop-color="#254ba3"/>
+    </linearGradient>
+    <linearGradient id="top" x1=".2" y1="0" x2=".9" y2="1">
+      <stop stop-color="#8bc5ff"/><stop offset=".6" stop-color="#427efa"/><stop offset="1" stop-color="#2250cc"/>
+    </linearGradient>
+    <linearGradient id="lower" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#498df1"/><stop offset="1" stop-color="#112f72"/></linearGradient>
+    <path id="face" d="M117 105Q106 99 117 93L240 25Q250 19 260 25L383 93Q394 99 383 105L260 173Q250 179 240 173Z"/>
+    <path id="sides" d="M111.5 99v13q0 3 5.5 6L240 186Q250 192 260 186L383 118q5.5-3 5.5-6V99L250 173Z"/>
+    <g id="layer" stroke="#73acff" stroke-width="1">
+      <use href="#sides" fill="url(#edge)"/>
+      <use href="#face" fill="url(#lower)"/>
+      <path d="M132 99 250 34 368 99 250 164Z" opacity=".4"/>
+    </g>
+    <g id="pin"><circle r="6" fill="#173679" stroke="#6eaefb"/><circle r="2.5" fill="#defaff"/></g>
+  </defs>
+  <g stroke="#608fe4" opacity=".36">
+    <path d="M0 104 480 368M0 262 470 3M500 261 29 2M500 103 18 368" stroke-dasharray="3 5"/>
+    <path d="M0 183H100L193 234M500 219H385L319 254M500 127H383L333 99M114 326H155L222 289M390 45 464 4"/>
+  </g>
+  <use href="#pin" x="100" y="183"/><use href="#pin" x="422" y="219"/><use href="#pin" x="451" y="127"/><use href="#pin" x="155" y="326"/>
+  <use href="#layer" y="148"/>
+  <path d="M116 248V105M250 324V166M384 248V105" stroke="#b1deff" stroke-dasharray="3 5"/>
+  <use href="#layer" y="74"/>
+  <use href="#sides" fill="url(#edge)" stroke="#8cb4ff"/>
+  <use href="#face" fill="url(#top)" stroke="#caedff"/>
+  <path d="M132 99 250 34 368 99 250 164Z" stroke="#93cffa"/>
+  <path d="m205 100 23 13 60-33" stroke="#e1f1ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#b1ffe3"><circle cx="365" cy="122" r="2.5"/><circle cx="365" cy="196" r="2.5"/><circle cx="365" cy="270" r="2.5"/></g>
+</svg>
